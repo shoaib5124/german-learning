@@ -1,80 +1,101 @@
-"use client"
+
+"use client";
+
 import { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // Detect scroll to enhance shadow (3D depth effect)
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 10);
+
     window.addEventListener("scroll", handleScroll);
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 bg-bg border-b border-[#E5E5E0] transition-shadow duration-200 ${
-        isScrolled ? "shadow-[0_4px_10px_rgba(0,0,0,0.08)]" : "shadow-[0_2px_6px_rgba(0,0,0,0.06)]"
+      className={`fixed left-0 top-0 z-50 w-full border-b border-[#E9DCCB] bg-[#FFF9F1]/95 backdrop-blur-md transition-shadow duration-200 ${
+        isScrolled
+          ? "shadow-[0_4px_15px_rgba(25,29,32,0.09)]"
+          : "shadow-[0_2px_8px_rgba(25,29,32,0.04)]"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-18">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between md:h-[76px]">
 
-          {/* LEFT: Logo */}
-          <a
+          {/* Logo - Desktop and Mobile */}
+          <Link
             href="/"
-            className=" md:text-3xl font-bold text-[#742F14] tracking-tight"
+            aria-label="Daily Deutsch Home"
+            className="relative block h-12 w-[125px] shrink-0 sm:h-12 sm:w-[145px] md:h-17 md:w-[190px]"
+            onClick={() => setIsMobileMenuOpen(false)}
           >
-            Daily Deutsch
-          </a>
+            <Image
+              src="/images/daily-deutsch-logo.png"
+              alt="Daily Deutsch"
+              fill
+              priority
+              sizes="(max-width: 640px) 125px, 155px"
+              className="object-contain object-left"
+            />
+          </Link>
 
-          {/* RIGHT: Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
-            <a
+          {/* Desktop Navigation */}
+          <nav className="hidden items-center gap-8 md:flex">
+            <Link
               href="/master-a1"
-              className="text-[15px] md:text-base font-medium text-[#2B2B2B] hover:text-[#742F14] transition-colors duration-200 relative group"
+              className="group relative text-[15px] font-semibold text-[#191D20] transition-colors duration-200 hover:text-[#D92724]"
             >
               Master A1
-              {/* Active underline (shown when active) */}
-              <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-[#742F14] transition-all duration-200 group-hover:w-full" />
-            </a>
+
+              <span className="absolute -bottom-2 left-0 h-[2px] w-0 bg-[#D92724] transition-all duration-200 group-hover:w-full" />
+            </Link>
           </nav>
 
-          {/* RIGHT: Mobile Hamburger */}
+          {/* Mobile Hamburger */}
           <button
+            type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden flex flex-col justify-center items-center w-9 h-9 gap-[5px]"
-            aria-label="Toggle menu"
+            className="flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-lg transition-colors hover:bg-[#D92724]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D92724] md:hidden"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
           >
             <span
-              className={`block w-6 h-[2px] bg-[#2B2B2B] transition-transform duration-200 ${
-                isMobileMenuOpen ? "rotate-45 translate-y-[7px]" : ""
+              className={`block h-[2px] w-6 bg-[#191D20] transition-transform duration-200 ${
+                isMobileMenuOpen ? "translate-y-[7px] rotate-45" : ""
               }`}
             />
+
             <span
-              className={`block w-6 h-[2px] bg-[#2B2B2B] transition-opacity duration-200 ${
+              className={`block h-[2px] w-6 bg-[#191D20] transition-opacity duration-200 ${
                 isMobileMenuOpen ? "opacity-0" : ""
               }`}
             />
+
             <span
-              className={`block w-6 h-[2px] bg-[#2B2B2B] transition-transform duration-200 ${
-                isMobileMenuOpen ? "-rotate-45 -translate-y-[7px]" : ""
+              className={`block h-[2px] w-6 bg-[#191D20] transition-transform duration-200 ${
+                isMobileMenuOpen ? "-translate-y-[7px] -rotate-45" : ""
               }`}
             />
           </button>
         </div>
       </div>
 
-      {/* MOBILE MENU */}
+      {/* Mobile Navigation */}
       {isMobileMenuOpen && (
-        <div className="md:hidden bg-[#F5F5F0] border-t border-[#E5E5E0] px-4 py-4">
-          <a
+        <div className="border-t border-[#E9DCCB] bg-[#FFF9F1] px-4 py-4 shadow-md md:hidden">
+          <Link
             href="/master-a1"
-            className="block text-base font-medium text-[#2B2B2B] hover:text-[#742F14] transition-colors duration-200 py-2"
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="block rounded-lg px-3 py-3 text-base font-semibold text-[#191D20] transition-colors hover:bg-white hover:text-[#D92724]"
           >
             Master A1
-          </a>
+          </Link>
         </div>
       )}
     </header>
