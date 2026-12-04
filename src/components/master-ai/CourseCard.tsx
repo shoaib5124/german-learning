@@ -1,5 +1,7 @@
+
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 // Full class strings so Tailwind can detect them at build time.
 const tones = {
@@ -37,8 +39,30 @@ const tones = {
   },
 };
 
-export default function CourseCard({ title, description, stat, cta, href, tone, Icon }) {
+// Automatically creates a type from the available tone names.
+type Tone = keyof typeof tones;
+
+interface CourseCardProps {
+  title: string;
+  description: string;
+  stat: string;
+  cta: string;
+  href: string;
+  tone: Tone;
+  Icon: LucideIcon;
+}
+
+export default function CourseCard({
+  title,
+  description,
+  stat,
+  cta,
+  href,
+  tone,
+  Icon,
+}: CourseCardProps) {
   const t = tones[tone];
+
   return (
     <Link
       href={href}
@@ -47,7 +71,7 @@ export default function CourseCard({ title, description, stat, cta, href, tone, 
       <article
         className={`relative flex h-full flex-col overflow-hidden rounded-xl border border-brand-secondary/40 bg-white p-7 shadow-[0_1px_2px_rgba(43,43,43,0.04),0_8px_20px_-14px_rgba(43,43,43,0.18)] transition-all duration-300 ease-out group-hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0 ${t.border} ${t.shadow}`}
       >
-        {/* decorative corner that grows on hover */}
+        {/* Decorative corner that grows on hover */}
         <span
           aria-hidden
           className={`absolute -right-12 -top-12 h-32 w-32 rounded-full opacity-60 transition-transform duration-300 ease-out group-hover:scale-125 motion-reduce:transition-none ${t.wash}`}
@@ -59,16 +83,28 @@ export default function CourseCard({ title, description, stat, cta, href, tone, 
           >
             <Icon className="h-7 w-7" strokeWidth={1.6} aria-hidden />
           </span>
+
           {tone === "mixed" && (
-            <span aria-hidden className="absolute left-10 top-10 h-4 w-4 rounded-full border-2 border-white bg-brand-accent" />
+            <span
+              aria-hidden
+              className="absolute left-10 top-10 h-4 w-4 rounded-full border-2 border-white bg-brand-accent"
+            />
           )}
         </div>
 
-        <h3 className="relative mt-7 font-serif text-2xl text-brand-ink">{title}</h3>
-        <p className="relative mt-3 flex-1 text-[0.95rem] leading-relaxed text-brand-ink/70">{description}</p>
+        <h3 className="relative mt-7 font-serif text-2xl text-brand-ink">
+          {title}
+        </h3>
+
+        <p className="relative mt-3 flex-1 text-[0.95rem] leading-relaxed text-brand-ink/70">
+          {description}
+        </p>
 
         <div className="relative mt-7 border-t border-brand-secondary/30 pt-5">
-          <p className={`text-sm font-medium ${t.stat}`}>{stat}</p>
+          <p className={`text-sm font-medium ${t.stat}`}>
+            {stat}
+          </p>
+
           <span className="mt-3 inline-flex min-h-6 items-center gap-1.5 text-sm font-medium text-brand-ink">
             {cta}
             <ArrowRight
